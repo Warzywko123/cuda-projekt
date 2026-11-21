@@ -1,0 +1,13 @@
+# Pliki wykonywalne i pośrednie
+/cpu_omp
+/gpu
+*.o
+*.out
+
+# Paczki do oddania (budujemy lokalnie)
+*.zip
+
+# Systemowe
+.DS_Store
+.vscode/
+.idea/
