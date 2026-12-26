@@ -3,7 +3,7 @@
 # Programowanie w CUDA na NVIDIA GPU: suma kwadratowego otoczenia
 
 <table class="opisowa"><tbody>
-<tr><td>Autorzy</td><td><span class="brak">Imię Nazwisko, nr indeksu</span><br><span class="brak">Imię Nazwisko, nr indeksu</span></td></tr>
+<tr><td>Autorzy</td><td>Tymon Grochowski, nr indeksu 166449<br><span class="brak">Imię Nazwisko, nr indeksu</span></td></tr>
 <tr><td>Data oddania</td><td><span class="brak">data</span></td></tr>
 <tr><td>Przedmiot</td><td>Przetwarzanie równoległe</td></tr>
 <tr><td>Projekt</td><td>Programowanie w CUDA na NVIDIA GPU (PKG)</td></tr>
