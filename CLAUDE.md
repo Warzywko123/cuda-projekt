@@ -67,6 +67,11 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 - CPU i GPU liczą tym samym algorytmem wprost (bez sum prefiksowych) i w tej samej
   kolejności dodawania, żeby liczba FLOP i porównanie były uczciwe.
 - Wyniki pomiarów zapisywać jako CSV do `wyniki/`.
+- Transakcje pamięci globalnej liczymy po 32 B (tak działa CC 6.x wg Best Practices Guide):
+  odczyt 32 kolejnych słów = 4 transakcje, w wariancie 2 do 32 transakcji.
+- Liczba przebiegów banków w wariancie 2: p = BS · NWD(S, 32) / 32. Wydajność wariantu 2
+  zgadza się z modelem 20 · 32 · f / p dla f = 1,86 GHz we wszystkich 4 konfiguracjach.
+- Zmiana `gpu.cu` we wzorach na adresy wymaga tej samej zmiany w `sprawozdanie/dostepy.py`.
 
 ## Struktura repo
 
@@ -77,7 +82,8 @@ src/cpu_omp.cpp    program CPU: pomiar czasu
 src/gpu.cu         kernele (wariant 1 i 2, BS 16/32) + pomiar + porównanie z CPU
 skrypty/pomiary.sh pomiary GPU → wyniki/nstab.csv, porownanie.csv
 skrypty/pomiary_cpu.sh pomiary CPU → wyniki/cpu.csv
-sprawozdanie/      sprawozdanie + rysunki dostępu do pamięci
+sprawozdanie/      sprawozdanie.md (tekst, tu poprawiamy) → zbuduj.py → sprawozdanie.pdf
+                   dostepy.py (adresy jak w kernelu), generuj.py (rysunki i tabele)
 ZADANIA.md         lista zadań i podział pracy
 ```
 

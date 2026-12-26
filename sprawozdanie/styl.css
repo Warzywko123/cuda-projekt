@@ -1,0 +1,43 @@
+@page { size: A4; margin: 18mm 18mm 17mm; }
+* { box-sizing: border-box; }
+html { font: 10.4pt/1.5 "Liberation Serif", serif; color: #191919; }
+body { margin: 0; }
+p { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+h1, h2, h3, .etykieta, table, figcaption, .strona { font-family: Inter, "Liberation Sans", sans-serif; }
+h1 { font-size: 21pt; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 3mm; }
+h2 { font-size: 14pt; margin: 9mm 0 3mm; padding-top: 2.5mm; border-top: 1.2pt solid #191919; break-after: avoid; }
+h3 { font-size: 11pt; margin: 6mm 0 2mm; break-after: avoid; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin-bottom: 1mm; }
+a { color: #1a5fae; text-decoration: none; overflow-wrap: anywhere; }
+code { font: 8.6pt "JetBrains Mono", "DejaVu Sans Mono", monospace; }
+.przedmiot { font: 10pt Inter, sans-serif; color: #5c5c5c; margin-bottom: 1.5mm; }
+table { border-collapse: collapse; font-size: 8.3pt; line-height: 1.35; width: 100%; font-variant-numeric: tabular-nums; }
+th { font-weight: 600; text-align: right; vertical-align: bottom; border-bottom: .8pt solid #191919; padding: 1mm 1.6mm; }
+th[colspan] { text-align: center; border-bottom: .5pt solid #9a9a9a; }
+td { text-align: right; border-bottom: .4pt solid #dcdcdc; padding: .85mm 1.6mm; }
+th:first-child, td:first-child { text-align: left; }
+thead tr + tr th:first-child { text-align: right; }
+tr.grupa td { font-weight: 600; background: #f3f3f3; }
+tr.wyr td { font-weight: 700; background: #e6effb; }
+tr { break-inside: avoid; }
+.opisowa table, table.opisowa { font-size: 8.6pt; }
+.opisowa th, .opisowa td { text-align: left; vertical-align: top; }
+figure { margin: 4mm 0 5mm; break-inside: avoid; }
+figure.dlugi { break-inside: auto; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8.4pt; line-height: 1.4; margin-bottom: 1.8mm; break-after: avoid; }
+figure.rys figcaption { margin: 2mm 0 0; break-before: avoid; break-after: auto; }
+figcaption b { font-weight: 700; }
+figcaption code { font-size: 7.9pt; }
+sub, sup { font-size: .72em; line-height: 0; }
+pre { font: 7.25pt/1.45 "JetBrains Mono", "DejaVu Sans Mono", monospace; margin: 0; padding: 2.4mm 3mm;
+      background: #f6f6f6; border-left: 1.6pt solid #257de0; white-space: pre-wrap; }
+pre .c1, pre .cm { color: #5f6b5f; font-style: italic; }
+pre .cp { color: #7a4a00; }
+pre .k, pre .kt, pre .kr { font-weight: 600; }
+math { font: 11.5pt FreeSerif, "Liberation Serif", serif; }
+math[display="block"] { margin: 2.5mm 0 3.5mm; }
+.brak { background: #fff1a8; padding: 0 1mm; }
+/* na końcu, bo skrót "font" wyżej kasuje to ustawienie: bez ligatur <= nie zmienia się w jeden znak */
+code, pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }

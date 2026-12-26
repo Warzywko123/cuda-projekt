@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 432" width="1000" height="432" font-family="Inter, 'Liberation Sans', sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c5c5c"/></marker></defs><text x="2.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >TAB: N × N (pamięć globalna)</text>
+<rect x="2.0" y="46.0" width="380.0" height="380.0" fill="#ffffff" stroke="#191919" stroke-width="1.5" rx="0" />
+<rect x="46.0" y="90.0" width="292.0" height="292.0" fill="none" stroke="#5c5c5c" stroke-width="1.2" rx="0" stroke-dasharray="5 4"/>
+<rect x="86.6" y="130.6" width="172.6" height="172.6" fill="#d6e6fb" stroke="#257de0" stroke-width="1.8" rx="0" />
+<rect x="130.6" y="174.6" width="84.6" height="84.6" fill="#a9cbf5" stroke="#257de0" stroke-width="1.2" rx="0" />
+<text x="173.0" y="215.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600" >BS × BS</text>
+<text x="173.0" y="234.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="400" >wątków</text>
+<text x="92.6" y="148.6" font-size="14" fill="#191919" text-anchor="start" font-weight="600" >kafelek S × S</text>
+<line x1="215.3" y1="275.3" x2="259.3" y2="275.3" stroke="#191919" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="237.3" y="293.3" font-size="15" fill="#191919" text-anchor="middle" font-weight="600" >R</text>
+<text x="50.0" y="82.0" font-size="13" fill="#5c5c5c" text-anchor="start" font-weight="400" >środki otoczeń (obszar OUT)</text>
+<text x="440.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >Pamięć współdzielona bloku</text>
+<rect x="460.0" y="120.0" width="150.0" height="150.0" fill="#d6e6fb" stroke="#257de0" stroke-width="1.8" rx="0" />
+<text x="535.0" y="193.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600" >kafelek</text>
+<text x="535.0" y="213.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="400" >S = BS + 2R</text>
+<line x1="263.3" y1="194.6" x2="454.0" y2="195.0" stroke="#5c5c5c" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="460.0" y="294.0" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >1. wspólne ładowanie</text>
+<text x="460.0" y="313.0" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >2. __syncthreads()</text>
+<text x="460.0" y="332.0" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >3. sumowanie (2R+1)²</text>
+<text x="728.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >OUT: M × M, M = N − 2R</text>
+<text x="728.0" y="50.0" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >(pamięć globalna)</text>
+<rect x="728.0" y="90.0" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="793.2" y="90.0" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="858.4" y="90.0" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="923.7" y="90.0" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="728.0" y="155.2" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="793.2" y="155.2" width="65.2" height="65.2" fill="#a9cbf5" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="858.4" y="155.2" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="923.7" y="155.2" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="728.0" y="220.4" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="793.2" y="220.4" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="858.4" y="220.4" width="65.2" height="65.2" fill="#ffffff" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="923.7" y="220.4" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="728.0" y="285.7" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="793.2" y="285.7" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="858.4" y="285.7" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="923.7" y="285.7" width="65.2" height="65.2" fill="#f3f3f3" stroke="#d9d9d9" stroke-width="1" rx="0" />
+<rect x="728.0" y="90.0" width="225.0" height="225.0" fill="none" stroke="#191919" stroke-width="1.5" rx="0" />
+<line x1="616.0" y1="195.0" x2="789.2" y2="187.8" stroke="#5c5c5c" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="728.0" y="374.9" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >4. wątek zapisuje jeden element</text>
+<text x="728.0" y="393.9" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >szare: bloki brzegowe, część wątków</text>
+<text x="728.0" y="412.9" font-size="14" fill="#5c5c5c" text-anchor="start" font-weight="400" >leży poza OUT i nic nie liczy</text></svg>

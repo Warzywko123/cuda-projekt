@@ -25,12 +25,15 @@ T = Tymon, K = kolega.
 - [x] Wpływ BS (16 vs 32) i R — zmierzone, opis do sprawozdania
 
 ## 3. Sprawozdanie
-- [ ] (K) Opis sprzętu (CPU i GPU, z podaniem źródeł mocy)
-- [ ] (T) Objaśnienie kodu wariantów
-- [ ] (T) Rysunki dostępu do pamięci globalnej (wątki warpa → adresy, transakcje)
-- [ ] (K) Rysunki pamięci współdzielonej (wątki → banki, konflikty)
-- [ ] (T+K) Tabele wyników, CGMA, energia
-- [ ] (T+K) Wnioski
+- [x] Opis sprzętu (CPU i GPU, z podaniem źródeł mocy)
+- [ ] (T+K) Otworzyć linki z rozdziału „Źródła” i sprawdzić moce 65 W i 180 W
+- [x] Objaśnienie kodu wariantów
+- [x] Rysunki dostępu do pamięci globalnej (wątki warpa → adresy, transakcje)
+- [x] Rysunki pamięci współdzielonej (wątki → banki, konflikty)
+- [x] Tabele wyników, CGMA, energia
+- [x] Wnioski (szkic)
+- [ ] (T+K) Wpisać autorów, indeksy i datę (początek `sprawozdanie.md`)
+- [ ] (T+K) Przeczytać całość, poprawić po swojemu i umieć wyjaśnić każdy rysunek
 - [ ] (T+K) Instrukcja kompilacji i uruchomienia w zipie
 
 ## 4. Oddanie

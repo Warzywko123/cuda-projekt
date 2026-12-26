@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 208" width="1000" height="208" font-family="Inter, 'Liberation Sans', sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c5c5c"/></marker></defs><text x="196.0" y="20.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >R = 16</text>
+<line x1="196.0" y1="32.0" x2="196.0" y2="202.0" stroke="#5c5c5c" stroke-width="1" />
+<text x="184.0" y="54.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" >GPU wariant 1, BS = 32</text>
+<path d="M196 38h281.9q4 0 4 4v14q0 4 -4 4h-281.9z" fill="#257de0"/>
+<text x="489.9" y="54.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >1 040</text>
+<text x="184.0" y="88.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" >GPU wariant 1, BS = 16</text>
+<path d="M196 72h284.0q4 0 4 4v14q0 4 -4 4h-284.0z" fill="#257de0"/>
+<text x="492.0" y="88.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >1 047</text>
+<text x="184.0" y="122.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" >CPU, 12 wątków</text>
+<path d="M196 106h57.8q4 0 4 4v14q0 4 -4 4h-57.8z" fill="#00b894"/>
+<text x="265.8" y="122.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >225</text>
+<text x="184.0" y="156.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" >GPU wariant 2, BS = 16</text>
+<path d="M196 140h36.9q4 0 4 4v14q0 4 -4 4h-36.9z" fill="#f47230"/>
+<text x="244.9" y="156.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >149</text>
+<text x="184.0" y="190.0" font-size="15" fill="#191919" text-anchor="end" font-weight="400" >GPU wariant 2, BS = 32</text>
+<path d="M196 174h6.2q4 0 4 4v14q0 4 -4 4h-6.2z" fill="#f47230"/>
+<text x="214.2" y="190.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >37</text>
+<text x="606.0" y="20.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600" >R = 36</text>
+<line x1="606.0" y1="32.0" x2="606.0" y2="202.0" stroke="#5c5c5c" stroke-width="1" />
+<path d="M606 38h298.9q4 0 4 4v14q0 4 -4 4h-298.9z" fill="#257de0"/>
+<text x="916.9" y="54.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >1 102</text>
+<path d="M606 72h269.9q4 0 4 4v14q0 4 -4 4h-269.9z" fill="#257de0"/>
+<text x="887.9" y="88.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >996</text>
+<path d="M606 106h57.0q4 0 4 4v14q0 4 -4 4h-57.0z" fill="#00b894"/>
+<text x="675.0" y="122.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >222</text>
+<path d="M606 140h77.8q4 0 4 4v14q0 4 -4 4h-77.8z" fill="#f47230"/>
+<text x="695.8" y="156.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >297</text>
+<path d="M606 174h37.0q4 0 4 4v14q0 4 -4 4h-37.0z" fill="#f47230"/>
+<text x="655.0" y="190.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >149</text></svg>

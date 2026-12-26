@@ -42,6 +42,17 @@ Wybór wolnej karty: `nvidia-smi`, potem np. `CUDA_VISIBLE_DEVICES=1 ./gpu ...`.
 | `wyniki/porownanie.csv` | oba warianty GPU dla N ≥ N_stab |
 | `wyniki/cpu.csv`, `wyniki/sprzet_cpu.txt` | wersja CPU i procesor, na którym ją zmierzono |
 
+## Sprawozdanie
+
+Tekst jest w `sprawozdanie/sprawozdanie.md`. Rysunki, tabele i listingi wstawia skrypt,
+prosto z `wyniki/*.csv` i kodu w `src/`:
+
+```bash
+python3 sprawozdanie/zbuduj.py   # → sprawozdanie/sprawozdanie.pdf
+```
+
+Potrzebne: python3 z `pygments`, `pandoc`, `node` z `playwright` (w sesji Claude są na miejscu).
+
 ## Struktura
 
 | Ścieżka | Zawartość |

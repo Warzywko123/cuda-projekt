@@ -11,3 +11,7 @@
 .DS_Store
 .vscode/
 .idea/
+
+# Pliki pośrednie sprawozdania
+__pycache__/
+/sprawozdanie/sprawozdanie.html
