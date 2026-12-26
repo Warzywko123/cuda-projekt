@@ -7,15 +7,16 @@ T = Tymon, K = kolega.
 - [ ] (T) Zgłosić skład grupy mailem prowadzącemu (tydzień od 2. zajęć lab)
 - [ ] (T+K) Dostęp do repo, sklonowanie na Polluksie (`git clone`)
 - [ ] (K) Sprawdzić CPU serwera (`lscpu`) i GPU (`nvidia-smi`, `deviceQuery`), wpisać do `CLAUDE.md`
-- [ ] (T+K) Potwierdzić R1 i R2 (propozycja: 8 i 36)
+- [ ] (T+K) Potwierdzić R1 i R2 (w kodzie i ustaleniach: 16 i 36)
 
 ## 1. Kod
-- [ ] (K) `src/common.h` — generowanie danych, porównanie z tolerancją, liczenie FLOP
-- [ ] (K) `src/cpu_omp.cpp` — wersja OpenMP + pomiar czasu
-- [ ] (T) `src/gpu.cu` — wariant 1 (efektywny), BS 16 i 32
-- [ ] (T) `src/gpu.cu` — wariant 2 (nieefektywny), BS 16 i 32
-- [ ] (T) Konfiguracja siatki dla N niebędących wielokrotnością BS
-- [ ] (T+K) Test poprawności GPU vs CPU dla kilku N i R
+- [x] `src/common.h` — generowanie danych, porównanie z tolerancją, liczenie FLOP
+- [x] `src/cpu_omp.cpp`, `src/stencil_cpu.cpp` — wersja OpenMP + pomiar czasu
+- [x] `src/gpu.cu` — wariant 1 (efektywny), BS 16 i 32
+- [x] `src/gpu.cu` — wariant 2 (nieefektywny), BS 16 i 32
+- [x] Konfiguracja siatki dla N niebędących wielokrotnością BS
+- [ ] (T+K) Kompilacja `nvcc` i `make test` na gpu-5 (dotąd sprawdzone tylko w emulatorze)
+- [ ] (T+K) Przeczytać kod i umieć go wyjaśnić
 
 ## 2. Pomiary
 - [ ] (K) `skrypty/pomiary.sh` — seria uruchomień, zapis CSV

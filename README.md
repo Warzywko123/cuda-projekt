@@ -8,17 +8,23 @@ ustalenia i podział pracy: [`CLAUDE.md`](CLAUDE.md), [`ZADANIA.md`](ZADANIA.md)
 
 ```bash
 make            # buduje cpu_omp i gpu
+make test       # porównuje GPU z CPU dla wielu N, R, BS i obu wariantów
 make clean
 ```
 
-Jeśli `nvcc` nie jest w `PATH`: `make NVCC=/usr/local/cuda/bin/nvcc`.
+Kompilować na `gpu-5`, nie na Polluksie (kod CPU jest dobierany do procesora maszyny).
+Jeśli `nvcc` nie jest w `PATH`, Makefile sam szuka go w `/usr/local/cuda/bin`.
 
 ## Uruchamianie
 
 ```bash
-./cpu_omp N R [wątki]          # wersja CPU
-./gpu N R BS WARIANT [powt]    # BS = 16 | 32, WARIANT = 1 (efektywny) | 2 (nieefektywny)
+./cpu_omp N R [wątki] [powtórzenia]
+./gpu N R BS WARIANT [powtórzenia] [test]   # test: 1 = porównaj z CPU, 0 = pomiń
 ```
+
+BS = 16 lub 32, WARIANT = 1 (efektywny) lub 2 (nieefektywny). Przykład: `./gpu 4096 16 32 1`.
+Wiersz CSV idzie na standardowe wyjście, opis na standardowe wyjście błędów.
+Kolejność kolumn CSV: `kCsvHeader` w `src/common.h`.
 
 Wybór wolnej karty: `nvidia-smi`, potem np. `CUDA_VISIBLE_DEVICES=1 ./gpu ...`.
 

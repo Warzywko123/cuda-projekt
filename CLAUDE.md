@@ -38,19 +38,30 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 - Kafelek w pamięci współdzielonej: (BS+2R)² floatów ≤ 48 KB ⇒
   **R ≤ 39 dla BS=32**, R ≤ 47 dla BS=16 (jeśli ładujemy cały kafelek naraz).
 - Do wyznaczenia N_stab potrzebne R1 < 32 i R2 > 32 → R2 z przedziału 33–39.
-  Propozycja (do potwierdzenia): **R1 = 8, R2 = 36**.
+  Przyjęte: **R1 = 16, R2 = 36** (kolega ma jeszcze potwierdzić). R1 = 8 odpadło:
+  przy BS=16 bok kafelka to 32 i wariant 1 miałby konflikty banków bez dopełnienia.
+- Wariant 1, BS=16: wiersz kafelka dopełniamy tak, żeby długość % 32 == 16
+  (`paddedWidth`), bo warp to dwa wiersze wątków. Dla R=36: 88 → 112 (38,5 KB).
+- Wariant 2: kafelek transponowany, bez dopełnienia. Wątków warpa na jeden bank:
+  R=16 → 32 (BS=32) i 8 (BS=16); R=36 → 8 (BS=32) i 4 (BS=16).
+- Do pomiarów brać **N podzielne przez 32**, wtedy wiersze TAB zaczynają się na granicy
+  128 B. Przy BS=16 co drugi blok i tak zaczyna się w połowie linii (2 transakcje).
 - FLOP na element `OUT`: (2R+1)² − 1 dodawań. Łącznie: (N−2R)² · ((2R+1)² − 1).
 - Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka + kilka
   powtórzeń, czas reprezentatywny = mediana (opisać w sprawozdaniu).
 - Poprawność: porównanie z CPU element po elemencie z tolerancją względną
-  (np. 1e-4), dane wejściowe niejednorodne (losowe, stałe ziarno).
+  **1e-5**, dane wejściowe losowe [0, 1), stałe ziarno. Uzasadnienie: zaokrąglenia
+  float dają do ok. 5e-6, a pominięcie jednego elementu ok. 2e-4 (przy R=36).
+- CPU i GPU liczą tym samym algorytmem wprost (bez sum prefiksowych) i w tej samej
+  kolejności dodawania, żeby liczba FLOP i porównanie były uczciwe.
 - Wyniki pomiarów zapisywać jako CSV do `wyniki/`.
 
 ## Struktura repo
 
 ```
 src/common.h       wspólne: generowanie danych, porównanie, liczenie FLOP
-src/cpu_omp.cpp    program CPU (OpenMP)
+src/stencil_cpu.cpp obliczenia CPU (OpenMP), używane przez oba programy
+src/cpu_omp.cpp    program CPU: pomiar czasu
 src/gpu.cu         kernele (wariant 1 i 2, BS 16/32) + pomiar + porównanie z CPU
 skrypty/pomiary.sh seria pomiarów → wyniki/*.csv
 sprawozdanie/      sprawozdanie + rysunki dostępu do pamięci
