@@ -1,0 +1,17 @@
+2026-12-26 16:50:33
+Obciążenie przed pomiarem: 17.89, 18.30, 17.91
+CPU(s):                                  12
+Model name:                              Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      76%
+CPU max MHz:                             4600.0000
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                1.5 MiB (6 instances)
+L3 cache:                                12 MiB (1 instance)
+name, driver_version, memory.total [MiB], power.default_limit [W], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA GeForce GTX 1080, 535.309.01, 8192 MiB, 180.00 W, 1911 MHz, 5005 MHz
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Cuda compilation tools, release 12.5, V12.5.82
