@@ -39,10 +39,13 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 ## Ustalenia techniczne
 
 - Kafelek w pamięci współdzielonej: (BS+2R)² floatów ≤ 48 KB ⇒
-  **R ≤ 39 dla BS=32**, R ≤ 47 dla BS=16 (jeśli ładujemy cały kafelek naraz).
+  **R ≤ 39 dla BS=32**, a dla BS=16 R ≤ 46 w wariancie 1 (z dopełnieniem) i R ≤ 47 w wariancie 2.
 - Do wyznaczenia N_stab potrzebne R1 < 32 i R2 > 32 → R2 z przedziału 33–39.
   Przyjęte: **R1 = 16, R2 = 36** (kolega ma jeszcze potwierdzić). R1 = 8 odpadło:
   przy BS=16 bok kafelka to 32 i wariant 1 miałby konflikty banków bez dopełnienia.
+  Dlaczego te wartości: R=16 to jedyne R z zakresu 1–31, przy którym S bloku 32×32 dzieli się przez 32
+  (najgorszy przypadek wariantu 2), a R=36 daje najwięcej konfliktów w zakresie 33–39.
+  Przy nieparzystym R blok 16×16 nie ma w wariancie 2 żadnych konfliktów, więc takich R nie brać.
 - Wariant 1, BS=16: wiersz kafelka dopełniamy tak, żeby długość % 32 == 16
   (`paddedWidth`), bo warp to dwa wiersze wątków. Dla R=36: 88 → 112 (38,5 KB).
 - Wariant 2: kafelek transponowany, bez dopełnienia. Wątków warpa na jeden bank:

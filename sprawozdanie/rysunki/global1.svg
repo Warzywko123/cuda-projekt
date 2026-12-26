@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 619" width="1000" height="619" font-family="Inter, 'Liberation Sans', sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c5c5c"/></marker></defs><text x="0.0" y="22.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >a) BS = 32, R = 16, S = 64</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 619" width="1000" height="619" font-family="Inter, 'Liberation Sans', sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c5c5c"/></marker></defs><text x="0.0" y="22.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >a) BS = 32, R = 16, S = 64, razem 4 odczyty</text>
 <text x="1000.0" y="22.0" font-size="14" fill="#5c5c5c" text-anchor="end" font-weight="400" >liczba w polu = numer wątku warpa 0</text>
 <text x="288.0" y="46.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +0…31 B</text>
 <text x="481.0" y="46.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +32…63 B</text>
@@ -268,7 +268,7 @@
 <rect x="936.0" y="124.0" width="21.5" height="21.0" fill="#a9cbf5" stroke="none" stroke-width="1" rx="2" />
 <text x="946.8" y="139.5" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >31</text>
 <text x="1000.0" y="141.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600" >4 tr.</text>
-<text x="0.0" y="178.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >b) BS = 32, R = 36, S = 104</text>
+<text x="0.0" y="178.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >b) BS = 32, R = 36, S = 104, razem 16 odczytów</text>
 <text x="288.0" y="202.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +0…31 B</text>
 <text x="481.0" y="202.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +32…63 B</text>
 <text x="674.0" y="202.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +64…95 B</text>
@@ -513,7 +513,7 @@
 <rect x="913.0" y="280.0" width="21.5" height="21.0" fill="#f3f3f3" stroke="none" stroke-width="1" rx="2" />
 <rect x="936.0" y="280.0" width="21.5" height="21.0" fill="#f3f3f3" stroke="none" stroke-width="1" rx="2" />
 <text x="1000.0" y="297.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600" >1 tr.</text>
-<text x="0.0" y="334.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >c) BS = 16, R = 16, S = 48</text>
+<text x="0.0" y="334.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >c) BS = 16, R = 16, S = 48, razem 12 odczytów</text>
 <text x="288.0" y="358.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +0…31 B</text>
 <text x="481.0" y="358.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +32…63 B</text>
 <text x="674.0" y="358.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +64…95 B</text>
@@ -750,7 +750,7 @@
 <rect x="913.0" y="436.0" width="21.5" height="21.0" fill="#f3f3f3" stroke="none" stroke-width="1" rx="2" />
 <rect x="936.0" y="436.0" width="21.5" height="21.0" fill="#f3f3f3" stroke="none" stroke-width="1" rx="2" />
 <text x="1000.0" y="453.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600" >2 tr.</text>
-<text x="0.0" y="490.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >d) BS = 16, R = 36, S = 88</text>
+<text x="0.0" y="490.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600" >d) BS = 16, R = 36, S = 88, razem 33 odczyty</text>
 <text x="288.0" y="514.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +0…31 B</text>
 <text x="481.0" y="514.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +32…63 B</text>
 <text x="674.0" y="514.0" font-size="12.5" fill="#5c5c5c" text-anchor="middle" font-weight="400" >transakcja 32 B: +64…95 B</text>

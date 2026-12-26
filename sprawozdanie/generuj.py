@@ -56,6 +56,11 @@ def num(x, digits=0):
     return s.replace(",", "\u202f").replace(".", ",")
 
 
+def odczyty(n):
+    few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)
+    return f"{n} " + ("odczyt" if n == 1 else "odczyty" if few else "odczytów")
+
+
 # --- rys. 1: podział problemu na bloki --------------------------------------
 def fig_podzial():
     g = Svg()
@@ -110,29 +115,32 @@ def fig_podzial():
 # --- rys.: rozmieszczenie kafelka w pamięci współdzielonej --------------------
 def fig_uklad():
     g = Svg()
-    bs, r, n, c = 32, 16, 6, 62
-    for k, variant in enumerate((1, 2)):
-        x0 = 70 + k * 500
-        w = width(variant, bs, r)
-        g.text(x0 - 46, 22, f"Wariant {variant}: " + ("wierszami, słowo = y·W + x" if variant == 1
-               else "kolumnami, słowo = x·S + y"), 17, weight=600)
-        g.text(x0 + n * c / 2, 48, "kolumna kafelka x", 14, MUTED, "middle")
-        for i in range(n):
-            g.text(x0 + i * c + c / 2, 68, i, 14, MUTED, "middle")
-            g.text(x0 - 10, 78 + i * c + c / 2 + 5, i, 14, MUTED, "end")
-        g.text(x0 - 36, 78 + n * c / 2, "wiersz kafelka y", 14, MUTED, "middle",
-               extra=f'transform="rotate(-90 {x0 - 36} {78 + n * c / 2})"')
-        shades = (BLUE_L, BLUE_M) if variant == 1 else (ORANGE_L, ORANGE_M)
-        for y in range(n):
-            for x in range(n):
-                word = y * w + x if variant == 1 else x * w + y
-                warp = y if variant == 1 else x
-                g.rect(x0 + x * c + 1, 78 + y * c + 1, c - 2, c - 2, shades[warp % 2], rx=3)
-                g.text(x0 + x * c + c / 2, 78 + y * c + 28, word, 17, anchor="middle", weight=600)
-                g.text(x0 + x * c + c / 2, 78 + y * c + 47, f"bank {word % BANKS}", 13, MUTED, "middle")
-        note = ("jeden wiersz ładuje jeden warp (odcień = numer warpa)" if variant == 1
-                else "jedną kolumnę ładuje jeden warp (odcień = numer warpa)")
-        g.text(x0 - 46, 78 + n * c + 24, note, 14, MUTED)
+    cols, lines, cw, rh, y = 7, 3, 64, 38, 16
+    sides = ((1, 34, "Wariant 1: wierszami, słowo = y·W + x", (BLUE_L, BLUE_M)),
+             (2, 552, "Wariant 2: kolumnami, słowo = x·S + y", (ORANGE_L, ORANGE_M)))
+    for _, x0, title, _ in sides:
+        g.text(x0 - 34, y + 4, title, 17, weight=600)
+    y += 34
+    for i, (bs, r) in enumerate(CONFIGS):
+        s = side(bs, r)
+        for variant, x0, _, shades in sides:
+            w = width(variant, bs, r)
+            pad = f" ({s} + {w - s} słowa dopełnienia)" if w != s else ""
+            g.text(x0 - 34, y, f"{'abcd'[i]}) BS = {bs}, R = {r}: {'W' if variant == 1 else 'S'} = {w}{pad}", 15, weight=600)
+            for x in range(cols):
+                g.text(x0 + x * cw + cw / 2, y + 20, f"x={x}", 12.5, MUTED, "middle")
+            for ty in range(lines):
+                top = y + 27 + ty * rh
+                g.text(x0 - 5, top + rh / 2 + 4, f"y={ty}", 12.5, MUTED, "end")
+                for x in range(cols):
+                    word = ty * w + x if variant == 1 else x * w + ty
+                    warp = (ty if variant == 1 else x) % (bs * bs // WARP)
+                    g.rect(x0 + x * cw + 1, top, cw - 2, rh - 2, shades[warp % 2], rx=3)
+                    g.text(x0 + x * cw + cw / 2, top + 16, word, 15, anchor="middle", weight=600)
+                    g.text(x0 + x * cw + cw / 2, top + 30, f"bank {word % BANKS}", 12, MUTED, "middle")
+        y += 27 + lines * rh + 26
+    g.text(0, y - 4, "x, y: kolumna i wiersz kafelka. Odcień zmienia się z numerem warpa, który ładuje pole: "
+           "w wariancie 1 cały wiersz, w wariancie 2 całą kolumnę.", 14, MUTED)
     g.save("uklad")
 
 
@@ -142,7 +150,8 @@ def fig_global1():
     left, cw, gap, rh, y = 196, 23, 9, 24, 16
     xpos = [left + l * cw + (l // SEGMENT) * gap for l in range(WARP)]
     for i, (bs, r) in enumerate(CONFIGS):
-        g.text(0, y + 6, f"{'abcd'[i]}) BS = {bs}, R = {r}, S = {side(bs, r)}", 16, weight=600)
+        reads = global_reads(1, bs, r, 0)
+        g.text(0, y + 6, f"{'abcd'[i]}) BS = {bs}, R = {r}, S = {side(bs, r)}, razem {odczyty(len(reads))}", 16, weight=600)
         if i == 0:
             g.text(1000, y + 6, "liczba w polu = numer wątku warpa 0", 14, MUTED, "end")
         y += 18
@@ -150,7 +159,7 @@ def fig_global1():
             x = xpos[t * SEGMENT]
             g.text(x + 4 * cw, y + 12, f"transakcja 32 B: +{t * 32}…{t * 32 + 31} B", 12.5, MUTED, "middle")
         y += 18
-        for k, read in enumerate(global_reads(1, bs, r, 0)[:4]):
+        for k, read in enumerate(reads[:4]):
             row, first = read[0]
             g.text(0, y + 17, f"{k + 1}. od {row}·P + {4 * first} B", 14)
             for l in range(WARP):
@@ -166,34 +175,52 @@ def fig_global1():
 
 def fig_global2():
     g = Svg()
-    left, cw, ch, y = 128, 25, 15, 16
-    panels = [("a) odczyt 1, wszystkie konfiguracje", 32, 16, 0),
-              ("b) odczyt 2, BS = 32, R = 16", 32, 16, 1),
-              ("c) odczyt 2, BS = 16, R = 16 (kafelek ma 48 wierszy, więc 16 wątków nie czyta)", 16, 16, 1)]
-    for i, (title, bs, r, k) in enumerate(panels):
-        read = global_reads(2, bs, r, 0)[k]
-        g.text(0, y + 6, title, 16, weight=600)
-        y += 18
+    left, cw, y = 168, 24.2, 16
+
+    def threads(y):
         g.text(left - 8, y + 13, "wątek warpa 0", 13, MUTED, "end")
         for l in range(WARP):
-            g.text(left + l * cw + cw / 2 - 1, y + 13, l, 13, INK if l in read else GRID, "middle", 600)
-        y += 20
-        for word in range(SEGMENT):
-            g.text(left - 8, y + word * ch + 12, f"słowo {word}", 12, MUTED, "end")
-            for l in range(WARP):
-                on = l in read and read[l][1] % SEGMENT == word
-                g.rect(left + l * cw, y + word * ch, cw - 3, ch - 1.5, ORANGE if on else EMPTY)
-        y += SEGMENT * ch + 6
-        g.text(left - 8, y + 26, "adres (·P)", 12.5, MUTED, "end")
+            g.text(left + l * cw + cw / 2 - 1, y + 13, l, 13, INK, "middle", 600)
+        return y + 20
+
+    # a) jedna instrukcja w powiększeniu: kolumna to jedna transakcja 32 B
+    first = global_reads(2, 32, 16, 0)[0]
+    assert all(global_reads(2, bs, r, 0)[0] == first for bs, r in CONFIGS)
+    g.text(0, y + 6, "a) odczyt 1 w powiększeniu, taki sam w każdej konfiguracji", 16, weight=600)
+    g.text(1000, y + 6, "kolumna = osobna transakcja 32 B, wątek bierze z niej 1 z 8 słów", 14, MUTED, "end")
+    y, ch = threads(y + 18), 13
+    for word in range(SEGMENT):
+        g.text(left - 8, y + word * ch + 11, f"słowo {word}", 12, MUTED, "end")
         for l in range(WARP):
-            if l in read:
-                cx = left + l * cw + cw / 2 + 3
-                g.text(cx, y + 6, f"{read[l][0]}·P", 13, anchor="end",
-                       extra=f'transform="rotate(-90 {cx} {y + 6})"')
-        n = transactions(read, 0, 0, 8192)
-        g.text(1000, y + 26, f"{n} tr.", 14, anchor="end", weight=600)
-        y += 62
-    g.text(0, y - 6, "Każda kolumna to osobna transakcja 32 B (8 słów), z której wątek bierze jedno słowo.", 14, MUTED)
+            on = first[l][1] % SEGMENT == word
+            g.rect(left + l * cw, y + word * ch, cw - 3, ch - 1.5, ORANGE if on else EMPTY)
+    y += SEGMENT * ch + 6
+    g.text(left - 8, y + 24, "adres", 12.5, MUTED, "end")
+    for l in range(WARP):
+        cx = left + l * cw + cw / 2 + 3
+        g.text(cx, y + 4, f"{first[l][0]}·P", 13, anchor="end", extra=f'transform="rotate(-90 {cx:.1f} {y + 4:.1f})"')
+    g.text(1000, y + 24, f"{transactions(first, 0, 0, 8192)} tr.", 14, anchor="end", weight=600)
+    y += 64
+
+    # b)-e) kolejność: pierwsze cztery odczyty w każdej konfiguracji
+    rh = 22
+    for i, (bs, r) in enumerate(CONFIGS):
+        reads = global_reads(2, bs, r, 0)
+        g.text(0, y + 6, f"{'bcde'[i]}) BS = {bs}, R = {r}, S = {side(bs, r)}, razem {odczyty(len(reads))}", 16, weight=600)
+        if i == 0:
+            g.text(1000, y + 6, "liczba w polu = wiersz TAB, adres = wiersz·P + bajty podane z lewej", 14, MUTED, "end")
+        y = threads(y + 18)
+        for k, read in enumerate(reads[:4]):
+            x = read[0][1]
+            assert all(q[1] == x for q in read.values())
+            g.text(0, y + 15.5, f"{k + 1}. kolumna {x}: +{4 * x} B", 14)
+            for l in range(WARP):
+                g.rect(left + l * cw, y, cw - 1.5, rh - 3, ORANGE_M if l in read else EMPTY, rx=2)
+                if l in read:
+                    g.text(left + l * cw + (cw - 1.5) / 2, y + 14.5, read[l][0], 12.5 if read[l][0] < 100 else 10.4, anchor="middle")
+            g.text(1000, y + 15.5, f"{transactions(read, 0, 0, 8192)} tr.", 14, anchor="end", weight=600)
+            y += rh
+        y += 22
     g.save("global2")
 
 
@@ -437,13 +464,13 @@ def analysis(bs, r):
 
 def tab_analiza():
     head = [[("BS", 1, 2), ("R", 1, 2), ("S", 1, 2), ("Odczyty TAB", 1, 2), ("Instrukcje odczytu", 1, 2),
-             ("Transakcje 32 B", 2, 1), ("Przebiegi na odczyt kafelka", 2, 1), ("CGMA", 1, 2)],
+             ("Transakcje 32 B", 2, 1), ("Przebiegi na odczyt (konflikty)", 2, 1), ("CGMA", 1, 2)],
             ["wariant 1", "wariant 2", "wariant 1", "wariant 2"]]
     rows = []
     for bs, r in CONFIGS:
         a = analysis(bs, r)
         rows.append([bs, r, a["S"], num(a["words"]), num(a["instr"]), num(a["tr1"]), num(a["tr2"]),
-                     a["p1"], a["p2"], num(cgma(bs, r), 1)])
+                     *(f'{a[p]} ({a[p] - 1})' for p in ("p1", "p2")), num(cgma(bs, r), 1)])
     return table(head, rows)
 
 
@@ -481,19 +508,6 @@ def tab_siatka():
             b = math.ceil(m / bs)
             cells += [num(m), f"{b} × {b}", num(b * b)]
         rows.append(cells)
-    return table(head, rows)
-
-
-def tab_kolejnosc():
-    head = [["BS", "R", "Odczyt 1", "Odczyt 2", "Odczyt 3", "Odczyt 4", "Odczytów warpa razem"]]
-    rows = []
-    for bs, r in CONFIGS:
-        reads = global_reads(2, bs, r, 0)
-        cells = [bs, r]
-        for q in reads[:4]:
-            ys = [y for y, _ in q.values()]
-            cells.append(f"x={q[0][1]}, y={ys[0]}…{ys[-1]}")
-        rows.append(cells + [len(reads)])
     return table(head, rows)
 
 
@@ -536,12 +550,12 @@ def tab_zmienne():
         ("S, W, M, row0, col0, rows, cols", ("prywatne, ale o tej samej wartości w całym bloku", "rejestry")),
         ("tid, lane, warp, i, j, k, u, v, x, y", ("prywatne wątku", "rejestry")),
         ("sum", ("prywatna wątku, do OUT trafia raz, na końcu", "rejestr")),
-        ("threadIdx, blockIdx", ("wbudowane, dla każdego wątku inne", "rejestry specjalne"))])
+        ("threadIdx, blockIdx", ("wbudowane: threadIdx inny dla każdego wątku bloku, blockIdx wspólny dla bloku", "rejestry specjalne"))])
 
 
 TABLES = {"nstab16": lambda: tab_nstab(16), "nstab36": lambda: tab_nstab(36), "wyniki": tab_wyniki,
           "energia": tab_energia, "analiza": tab_analiza, "pamiec": tab_pamiec, "model": tab_model,
-          "siatka": tab_siatka, "kolejnosc": tab_kolejnosc, "sprzet_cpu": tab_sprzet_cpu,
+          "siatka": tab_siatka, "sprzet_cpu": tab_sprzet_cpu,
           "sprzet_gpu": tab_sprzet_gpu, "zmienne": tab_zmienne}
 
 

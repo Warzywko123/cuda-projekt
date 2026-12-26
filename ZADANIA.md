@@ -32,6 +32,10 @@ T = Tymon, K = kolega.
 - [x] Rysunki pamięci współdzielonej (wątki → banki, konflikty)
 - [x] Tabele wyników, CGMA, energia
 - [x] Wnioski (szkic)
+- [x] Poprawki po porównaniu z treścią zadania: lokalność w każdym wariancie, kod przy każdym
+      rysunku dostępu, wszystkie 4 konfiguracje na rysunkach, uzasadnienie wyboru N i R
+- [ ] (T+K) Sprawdzić na gpu-5 liczbę rejestrów kernela. Rozdz. 6.2 zakłada najwyżej 32 na wątek:
+      `/usr/local/cuda/bin/nvcc -O3 -std=c++17 -arch=sm_61 --resource-usage -c src/gpu.cu -o rejestry.o 2>&1 | grep registers`
 - [ ] (T+K) Wpisać autorów, indeksy i datę (początek `sprawozdanie.md`)
 - [ ] (T+K) Przeczytać całość, poprawić po swojemu i umieć wyjaśnić każdy rysunek
 - [ ] (T+K) Instrukcja kompilacji i uruchomienia w zipie
