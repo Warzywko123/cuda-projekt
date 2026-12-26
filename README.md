@@ -31,14 +31,16 @@ Wybór wolnej karty: `nvidia-smi`, potem np. `CUDA_VISIBLE_DEVICES=1 ./gpu ...`.
 ## Pomiary
 
 ```bash
-./skrypty/pomiary.sh           # wszystkie pomiary → wyniki/
+./skrypty/pomiary.sh           # GPU, na gpu-5
+./skrypty/pomiary_cpu.sh       # CPU, na dowolnym Linuksie z wolnym procesorem
 ```
 
 | Plik | Zawartość |
 |---|---|
 | `wyniki/sprzet.txt` | procesor, karta, wersje kompilatorów |
 | `wyniki/nstab.csv` | wyznaczanie N_stab: wariant 1, BS=32, rosnące N |
-| `wyniki/porownanie.csv` | CPU i oba warianty GPU dla N ≥ N_stab |
+| `wyniki/porownanie.csv` | oba warianty GPU dla N ≥ N_stab |
+| `wyniki/cpu.csv`, `wyniki/sprzet_cpu.txt` | wersja CPU i procesor, na którym ją zmierzono |
 
 ## Struktura
 

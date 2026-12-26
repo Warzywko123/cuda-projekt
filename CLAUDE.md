@@ -52,11 +52,11 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 - **N_stab = 1536** dla R1 i R2 (pomiar 26.12, `wyniki/nstab.csv`). Kryterium: najmniejsze
   N z wydajnością co najmniej 99% maksimum, po którym żaden kolejny wzrost nie
   przekracza 1%. Porównania robimy dla N = 4096 i 8192.
-- **Wyniki CPU z 26.12 są do powtórzenia**: serwer był obciążony (load ok. 18 przy
-  12 wątkach), rozrzut do 24%. Wyniki GPU są dobre (rozrzut do ok. 4%).
-  Przyczyna: na gpu-5 od ponad 190 dni działa 13 cudzych, porzuconych procesów
-  `sito_seq`/`sito_sequential`. Czekanie nic nie da: albo zakończy je administrator,
-  albo mierzymy CPU na innym komputerze (wtedy ten procesor opisać w sprawozdaniu).
+- **CPU mierzymy na innym komputerze niż gpu-5** (`skrypty/pomiary_cpu.sh`). Na gpu-5
+  od ponad 190 dni działa 13 cudzych, porzuconych procesów `sito_seq`, które zajmują
+  cały procesor. Zaniżone wyniki CPU z 26.12 usunięte z CSV (są w historii gita).
+  W sprawozdaniu opisać procesor, na którym faktycznie mierzono. Dane i7-8700
+  wyżej dotyczą tylko serwera z kartą.
 - FLOP na element `OUT`: (2R+1)² − 1 dodawań. Łącznie: (N−2R)² · ((2R+1)² − 1).
 - Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka min. 0,5 s
   (karta w spoczynku ma obniżone taktowanie) + kilka powtórzeń, czas reprezentatywny
@@ -75,7 +75,8 @@ src/common.h       wspólne: generowanie danych, porównanie, liczenie FLOP
 src/stencil_cpu.cpp obliczenia CPU (OpenMP), używane przez oba programy
 src/cpu_omp.cpp    program CPU: pomiar czasu
 src/gpu.cu         kernele (wariant 1 i 2, BS 16/32) + pomiar + porównanie z CPU
-skrypty/pomiary.sh seria pomiarów → wyniki/*.csv
+skrypty/pomiary.sh pomiary GPU → wyniki/nstab.csv, porownanie.csv
+skrypty/pomiary_cpu.sh pomiary CPU → wyniki/cpu.csv
 sprawozdanie/      sprawozdanie + rysunki dostępu do pamięci
 ZADANIA.md         lista zadań i podział pracy
 ```
