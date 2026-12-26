@@ -6,7 +6,7 @@ T = Tymon, K = kolega.
 ## 0. Start
 - [ ] (T) Zgłosić skład grupy mailem prowadzącemu (tydzień od 2. zajęć lab)
 - [ ] (T+K) Dostęp do repo, sklonowanie na Polluksie (`git clone`)
-- [ ] (K) Sprawdzić CPU serwera (`lscpu`) i GPU (`nvidia-smi`, `deviceQuery`), wpisać do `CLAUDE.md`
+- [x] Sprawdzić CPU serwera (`lscpu`) i GPU (`nvidia-smi`), wpisać do `CLAUDE.md`
 - [ ] (T+K) Potwierdzić R1 i R2 (w kodzie i ustaleniach: 16 i 36)
 
 ## 1. Kod

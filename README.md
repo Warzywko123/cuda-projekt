@@ -13,7 +13,7 @@ make clean
 ```
 
 Kompilować na `gpu-5`, nie na Polluksie (kod CPU jest dobierany do procesora maszyny).
-Jeśli `nvcc` nie jest w `PATH`, Makefile sam szuka go w `/usr/local/cuda/bin`.
+Makefile bierze `/usr/local/cuda/bin/nvcc`, a gdy go nie ma, `nvcc` z `PATH`.
 
 ## Uruchamianie
 

@@ -31,7 +31,10 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 - CUDA 12.5, kompilacja z `-arch=sm_61`.
 - Przed pomiarem `nvidia-smi` — wybrać wolną kartę (`CUDA_VISIBLE_DEVICES`),
   na serwerze pracują inni studenci.
-- CPU serwera: do sprawdzenia (`lscpu`) i wpisania tutaj.
+- Karty są w trybie Exclusive Process: na jednej karcie naraz działa jeden program.
+- Sterownik 535.309.01, limit mocy karty wg `nvidia-smi`: 180 W. Ubuntu 24.04.
+- CPU serwera: Intel Core i7-8700, 3,2 GHz, 6 jednakowych rdzeni, 12 wątków
+  (wg `lscpu`). Moc nominalna 65 W — do potwierdzenia na stronie Intela (źródło).
 
 ## Ustalenia techniczne
 

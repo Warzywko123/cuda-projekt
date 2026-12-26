@@ -1,6 +1,7 @@
 # Kompilować na gpu-5, nie na Polluksie: -march=native dobiera instrukcje do procesora,
 # na którym trwa kompilacja.
-NVCC     ?= $(shell command -v nvcc || echo /usr/local/cuda/bin/nvcc)
+# Na gpu-5 są dwa nvcc; ten z /usr/local/cuda to CUDA 12.5, więc ma pierwszeństwo.
+NVCC     ?= $(firstword $(wildcard /usr/local/cuda/bin/nvcc) nvcc)
 ARCH     ?= sm_61
 CXXFLAGS ?= -O3 -march=native -std=c++17 -fopenmp -Wall -Wextra
 NVFLAGS  ?= -O3 -std=c++17 -arch=$(ARCH)
