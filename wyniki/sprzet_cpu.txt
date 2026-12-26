@@ -1,0 +1,13 @@
+2026-12-26 18:05:16
+Procesor wolny przed pomiarem: 99%
+CPU(s):                                  12
+Model name:                              AMD Ryzen 5 3600 6-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+Hypervisor vendor:                       Microsoft
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                3 MiB (6 instances)
+L3 cache:                                16 MiB (1 instance)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0

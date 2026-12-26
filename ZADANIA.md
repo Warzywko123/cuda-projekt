@@ -21,8 +21,8 @@ T = Tymon, K = kolega.
 ## 2. Pomiary
 - [x] `skrypty/pomiary.sh` — seria uruchomień, zapis CSV
 - [x] N_stab dla BS=32, R1 i R2 — pomiar gotowy (1536), tabele do sprawozdania
-- [ ] (T+K) Porównanie CPU / GPU dla N ≥ N_stab — GPU zmierzone, CPU do zmierzenia na innym komputerze (`pomiary_cpu.sh`)
-- [ ] (T+K) Wpływ BS (16 vs 32) i R
+- [x] Porównanie CPU / GPU dla N ≥ N_stab — zmierzone (`cpu.csv`, `porownanie.csv`), tabele do sprawozdania
+- [x] Wpływ BS (16 vs 32) i R — zmierzone, opis do sprawozdania
 
 ## 3. Sprawozdanie
 - [ ] (K) Opis sprzętu (CPU i GPU, z podaniem źródeł mocy)

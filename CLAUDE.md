@@ -52,11 +52,11 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 - **N_stab = 1536** dla R1 i R2 (pomiar 26.12, `wyniki/nstab.csv`). Kryterium: najmniejsze
   N z wydajnością co najmniej 99% maksimum, po którym żaden kolejny wzrost nie
   przekracza 1%. Porównania robimy dla N = 4096 i 8192.
-- **CPU mierzymy na innym komputerze niż gpu-5** (`skrypty/pomiary_cpu.sh`). Na gpu-5
-  od ponad 190 dni działa 13 cudzych, porzuconych procesów `sito_seq`, które zajmują
-  cały procesor. Zaniżone wyniki CPU z 26.12 usunięte z CSV (są w historii gita).
-  W sprawozdaniu opisać procesor, na którym faktycznie mierzono. Dane i7-8700
-  wyżej dotyczą tylko serwera z kartą.
+- **CPU zmierzone 26.12 na innym komputerze niż karta: AMD Ryzen 5 3600** (6 jednakowych
+  rdzeni, 12 wątków, moc nominalna 65 W — podać źródło ze strony AMD), Ubuntu w WSL.
+  Do porównań bierzemy 12 wątków, bo to szybsze niż 6. Ten procesor opisać w sprawozdaniu.
+  Na gpu-5 się nie dało: od ponad 190 dni działa tam 13 cudzych, porzuconych procesów
+  `sito_seq`, które zajmują cały procesor.
 - FLOP na element `OUT`: (2R+1)² − 1 dodawań. Łącznie: (N−2R)² · ((2R+1)² − 1).
 - Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka min. 0,5 s
   (karta w spoczynku ma obniżone taktowanie) + kilka powtórzeń, czas reprezentatywny
