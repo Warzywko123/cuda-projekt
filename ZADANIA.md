@@ -15,11 +15,11 @@ T = Tymon, K = kolega.
 - [x] `src/gpu.cu` — wariant 1 (efektywny), BS 16 i 32
 - [x] `src/gpu.cu` — wariant 2 (nieefektywny), BS 16 i 32
 - [x] Konfiguracja siatki dla N niebędących wielokrotnością BS
-- [ ] (T+K) Kompilacja `nvcc` i `make test` na gpu-5 (dotąd sprawdzone tylko w emulatorze)
+- [x] Kompilacja `nvcc` i `make test` na gpu-5 (26.12: 36 testów OK, 0 błędów)
 - [ ] (T+K) Przeczytać kod i umieć go wyjaśnić
 
 ## 2. Pomiary
-- [ ] (K) `skrypty/pomiary.sh` — seria uruchomień, zapis CSV
+- [x] `skrypty/pomiary.sh` — seria uruchomień, zapis CSV
 - [ ] (T+K) N_stab dla BS=32, R1 i R2 (2 tabele)
 - [ ] (T+K) Porównanie CPU / GPU efektywny / GPU nieefektywny dla N ≥ N_stab
 - [ ] (T+K) Wpływ BS (16 vs 32) i R

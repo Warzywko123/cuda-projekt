@@ -50,8 +50,9 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
 - Do pomiarów brać **N podzielne przez 32**, wtedy wiersze TAB zaczynają się na granicy
   128 B. Przy BS=16 co drugi blok i tak zaczyna się w połowie linii (2 transakcje).
 - FLOP na element `OUT`: (2R+1)² − 1 dodawań. Łącznie: (N−2R)² · ((2R+1)² − 1).
-- Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka + kilka
-  powtórzeń, czas reprezentatywny = mediana (opisać w sprawozdaniu).
+- Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka min. 0,5 s
+  (karta w spoczynku ma obniżone taktowanie) + kilka powtórzeń, czas reprezentatywny
+  = mediana (opisać w sprawozdaniu).
 - Poprawność: porównanie z CPU element po elemencie z tolerancją względną
   **1e-5**, dane wejściowe losowe [0, 1), stałe ziarno. Uzasadnienie: zaokrąglenia
   float dają do ok. 5e-6, a pominięcie jednego elementu ok. 2e-4 (przy R=36).

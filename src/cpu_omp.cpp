@@ -2,16 +2,22 @@
 // Użycie: ./cpu_omp N R [wątki] [powtórzenia]
 //   wątki       domyślnie wszystkie dostępne (0 = też wszystkie)
 //   powtórzenia domyślnie 5
+//   --naglowek  zamiast N R: wypisuje tylko nagłówek CSV (wspólny z programem gpu)
 // Na stdout idzie wiersz CSV, na stderr opis dla człowieka.
 
 #include <omp.h>
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 
 #include "common.h"
 
 int main(int argc, char** argv) {
+    if (argc == 2 && std::strcmp(argv[1], "--naglowek") == 0) {
+        std::puts(kCsvHeader);
+        return EXIT_SUCCESS;
+    }
     if (argc < 3) {
         std::fprintf(stderr, "Użycie: %s N R [wątki] [powtórzenia]\n", argv[0]);
         return EXIT_FAILURE;
@@ -31,7 +37,7 @@ int main(int argc, char** argv) {
     const std::vector<float> tab = generateInput(N);
     std::vector<float> out(static_cast<std::size_t>(M) * M);
 
-    stencilCpu(tab.data(), out.data(), N, R);  // rozgrzewka, poza pomiarem
+    warmUp([&] { stencilCpu(tab.data(), out.data(), N, R); });
 
     std::vector<double> times;
     for (int r = 0; r < reps; ++r) {

@@ -216,8 +216,10 @@ int main(int argc, char** argv) {
         else launch<32>(dTab, dOut, N, R, variant);
     };
 
-    run();  // rozgrzewka, poza pomiarem
-    CUDA_CHECK(cudaDeviceSynchronize());
+    warmUp([&] {
+        run();
+        CUDA_CHECK(cudaDeviceSynchronize());
+    });
 
     // Kernel startuje asynchronicznie (CPU nie czeka na jego koniec), dlatego czas
     // odczytujemy ze znaczników, które stawia sama karta przed kernelem i po nim.

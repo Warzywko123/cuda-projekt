@@ -28,6 +28,18 @@ Kolejność kolumn CSV: `kCsvHeader` w `src/common.h`.
 
 Wybór wolnej karty: `nvidia-smi`, potem np. `CUDA_VISIBLE_DEVICES=1 ./gpu ...`.
 
+## Pomiary
+
+```bash
+./skrypty/pomiary.sh           # wszystkie pomiary → wyniki/
+```
+
+| Plik | Zawartość |
+|---|---|
+| `wyniki/sprzet.txt` | procesor, karta, wersje kompilatorów |
+| `wyniki/nstab.csv` | wyznaczanie N_stab: wariant 1, BS=32, rosnące N |
+| `wyniki/porownanie.csv` | CPU i oba warianty GPU dla N ≥ N_stab |
+
 ## Struktura
 
 | Ścieżka | Zawartość |

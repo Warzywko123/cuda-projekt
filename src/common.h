@@ -2,6 +2,7 @@
 #pragma once
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <random>
@@ -63,6 +64,17 @@ inline Timing summarize(std::vector<double> t) {
     const std::size_t n = t.size();
     const double med = n % 2 ? t[n / 2] : 0.5 * (t[n / 2 - 1] + t[n / 2]);
     return {med, t.front(), t.back()};
+}
+
+// Rozgrzewka przed pomiarem: powtarza obliczenia przez co najmniej 0,5 s. Bezczynna karta
+// i procesor mają obniżone taktowanie, więc jedno krótkie uruchomienie (małe N) nie
+// wystarcza i zaniżałoby wydajność akurat tam, gdzie szukamy N_stab.
+template <typename Work>
+void warmUp(Work work) {
+    using Clock = std::chrono::steady_clock;
+    const auto end = Clock::now() + std::chrono::milliseconds(500);
+    do work();
+    while (Clock::now() < end);
 }
 
 // Wersja wzorcowa CPU (OpenMP), implementacja w stencil_cpu.cpp.
