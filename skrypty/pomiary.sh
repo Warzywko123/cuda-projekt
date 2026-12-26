@@ -2,6 +2,7 @@
 # Seria pomiarów → wyniki/*.csv. Uruchamiać na gpu-5.
 # Inna karta:   CUDA_VISIBLE_DEVICES=1 ./skrypty/pomiary.sh
 # Inne rozmiary: N_POROWNANIE="8192" ./skrypty/pomiary.sh
+# Pomiar mimo zajętego procesora (wyniki CPU będą zaniżone): MIMO_TO=1 ./skrypty/pomiary.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -16,12 +17,28 @@ N_POROWNANIE="${N_POROWNANIE:-4096 8192}"
 RDZENIE=$(lscpu -p=CORE,SOCKET | grep -v '^#' | sort -u | wc -l)
 WATKI=$(nproc)
 
+# Procent czasu, w którym procesor nic nie robi, mierzony przez 3 sekundy.
+wolny_cpu() {
+    { grep '^cpu ' /proc/stat; sleep 3; grep '^cpu ' /proc/stat; } |
+        awk '{ s = 0; for (i = 2; i <= 9; i++) s += $i; b = $5 + $6 }
+             NR == 1 { s0 = s; b0 = b }
+             NR == 2 { printf "%d", 100 * (b - b0) / (s - s0) }'
+}
+
 make
 mkdir -p wyniki
 
+# Cudze programy zabierają rdzenie i zaniżają wynik CPU, więc wtedy nie mierzymy.
+WOLNY=$(wolny_cpu)
+echo "Procesor wolny w $WOLNY%"
+if [ "$WOLNY" -lt 95 ] && [ "${MIMO_TO:-0}" != 1 ]; then
+    echo "Ktoś inny używa procesora. Spróbuj później (kto: top)." >&2
+    exit 1
+fi
+
 {
     date '+%F %T'
-    echo "Obciążenie przed pomiarem$(uptime | sed 's/.*load average//')"
+    echo "Procesor wolny przed pomiarem: $WOLNY%"
     LC_ALL=C lscpu | grep -E '^(Model name|CPU\(s\)|Thread|Core|Socket|CPU max MHz|L[123])'
     nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --format=csv \
         --query-gpu=name,driver_version,memory.total,power.default_limit,clocks.max.sm,clocks.max.memory

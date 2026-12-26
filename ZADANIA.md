@@ -20,8 +20,8 @@ T = Tymon, K = kolega.
 
 ## 2. Pomiary
 - [x] `skrypty/pomiary.sh` — seria uruchomień, zapis CSV
-- [ ] (T+K) N_stab dla BS=32, R1 i R2 (2 tabele)
-- [ ] (T+K) Porównanie CPU / GPU efektywny / GPU nieefektywny dla N ≥ N_stab
+- [x] N_stab dla BS=32, R1 i R2 — pomiar gotowy (1536), tabele do sprawozdania
+- [ ] (T+K) Porównanie CPU / GPU dla N ≥ N_stab — GPU zmierzone, CPU powtórzyć na wolnym serwerze
 - [ ] (T+K) Wpływ BS (16 vs 32) i R
 
 ## 3. Sprawozdanie

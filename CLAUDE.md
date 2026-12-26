@@ -49,6 +49,11 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
   R=16 → 32 (BS=32) i 8 (BS=16); R=36 → 8 (BS=32) i 4 (BS=16).
 - Do pomiarów brać **N podzielne przez 32**, wtedy wiersze TAB zaczynają się na granicy
   128 B. Przy BS=16 co drugi blok i tak zaczyna się w połowie linii (2 transakcje).
+- **N_stab = 1536** dla R1 i R2 (pomiar 26.12, `wyniki/nstab.csv`). Kryterium: najmniejsze
+  N z wydajnością co najmniej 99% maksimum, po którym żaden kolejny wzrost nie
+  przekracza 1%. Porównania robimy dla N = 4096 i 8192.
+- **Wyniki CPU z 26.12 są do powtórzenia**: serwer był obciążony (load ok. 18 przy
+  12 wątkach), rozrzut do 24%. Wyniki GPU są dobre (rozrzut do 2%).
 - FLOP na element `OUT`: (2R+1)² − 1 dodawań. Łącznie: (N−2R)² · ((2R+1)² − 1).
 - Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka min. 0,5 s
   (karta w spoczynku ma obniżone taktowanie) + kilka powtórzeń, czas reprezentatywny
