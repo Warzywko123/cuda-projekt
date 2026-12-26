@@ -53,7 +53,10 @@ współdzielonej zawsze kolektywne — wszystkie wątki bloku.
   N z wydajnością co najmniej 99% maksimum, po którym żaden kolejny wzrost nie
   przekracza 1%. Porównania robimy dla N = 4096 i 8192.
 - **Wyniki CPU z 26.12 są do powtórzenia**: serwer był obciążony (load ok. 18 przy
-  12 wątkach), rozrzut do 24%. Wyniki GPU są dobre (rozrzut do 2%).
+  12 wątkach), rozrzut do 24%. Wyniki GPU są dobre (rozrzut do ok. 4%).
+  Przyczyna: na gpu-5 od ponad 190 dni działa 13 cudzych, porzuconych procesów
+  `sito_seq`/`sito_sequential`. Czekanie nic nie da: albo zakończy je administrator,
+  albo mierzymy CPU na innym komputerze (wtedy ten procesor opisać w sprawozdaniu).
 - FLOP na element `OUT`: (2R+1)² − 1 dodawań. Łącznie: (N−2R)² · ((2R+1)² − 1).
 - Czas: `cudaEvent` wokół samego kernela, bez transferów; rozgrzewka min. 0,5 s
   (karta w spoczynku ma obniżone taktowanie) + kilka powtórzeń, czas reprezentatywny
